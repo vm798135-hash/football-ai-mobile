@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de banca · VMsharp</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#071410;color:#edf9f2}
+*{box-sizing:border-box}
+body{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:.8rem 1.35rem;align-items:center;padding:1rem max(1rem,calc((100% - 66rem)/2));background:#0c2119;border-bottom:1px solid #254539}
+a{color:#a6e6b7;text-decoration:none}
+a:hover{text-decoration:underline}
+nav b{color:#fff;margin-right:.5rem}
+[aria-current]{font-weight:700;color:#fff}
+main{max-width:68rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:.25rem 0}
+h2{margin-top:0;font-size:1.2rem}
+p,.muted{color:#b2c8bc}
+.panel,.metric{background:#10251d;border:1px solid #294b3d;border-radius:14px;padding:1.1rem}
+.metrics,.forms{display:grid;gap:1rem;margin:1.25rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start}
+.metric strong{display:block;font-size:1.55rem;margin-top:.3rem}
+.negative{color:#ffaaa3}
+label{display:grid;gap:.3rem;margin:.65rem 0}
+input,select,button{font:inherit;border:1px solid #416650;border-radius:8px;padding:.55rem .7rem}
+input,select{width:100%;background:#091b14;color:#fff}
+button{background:#a6e6b7;color:#0b2516;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:#d9efe0}
+:focus-visible{outline:2px solid #a6e6b7;outline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem .6rem;border-bottom:1px solid #294b3d;vertical-align:middle}
+td select{min-width:8.5rem}
+td:first-child{min-width:10rem;overflow-wrap:anywhere}
+#status{min-height:1.5rem}
+</style>
+<nav aria-label="VMsharp">
+<a href="./"><b>VMsharp</b></a><a href="./#agenda">Agenda</a><a href="./#multipla">Múltipla das 8h</a><a href="./banca.html" aria-current="page">Gestão de banca</a>
+</nav>
+<main>
+<h1>Gestão de banca</h1>
+<p>Registre suas apostas e acompanhe o saldo. Os dados ficam neste navegador.</p>
+<div class="metrics" aria-label="Resumo">
+<div class="metric">Saldo disponível<strong id="available">R$ 0,00</strong></div>
+<div class="metric">Em aberto<strong id="exposure">R$ 0,00</strong></div>
+<div class="metric">Lucro ou prejuízo<strong id="profit">R$ 0,00</strong></div>
+</div>
+<div class="forms">
+<form id="balance-form" class="panel">
+<h2>Saldo inicial</h2>
+<label>Valor em reais<input id="initial" type="number" min="0" max="999999999" step=".01" inputmode="decimal" required></label>
+<button>Salvar saldo</button>
+</form>
+<form id="bet-form" class="panel">
+<h2>Registrar aposta</h2>
+<label>Descrição<input name="description" placeholder="Ex. Flamengo vence" maxlength="120" required></label>
+<div class="fields">
+<label>Valor em reais<input name="stake" type="number" min=".01" max="999999999" step=".01" inputmode="decimal" required></label>
+<label>Odd decimal<input name="odds" type="number" min="1.01" max="10000" step=".01" inputmode="decimal" required></label>
+</div>
+<button>Adicionar aposta</button>
+</form>
+</div>
+<p id="status" role="status"></p>
+<section class="panel">
+<h2>Histórico de apostas</h2>
+<p id="empty">Nenhuma aposta registrada.</p>
+<div class="scroll" id="history" hidden>
+<table><thead><tr><th scope="col">Aposta</th><th scope="col">Valor</th><th scope="col">Odd</th><th scope="col">Resultado</th><th scope="col">Lucro</th><th scope="col">Ação</th></tr></thead><tbody id="bets"></tbody></table>
+</div>
+</section>
+</main>
+<script src="./banca.js" defer></script>
+</html>
