@@ -47,10 +47,28 @@ function makeCell(row, text) {
     return cell;
 }
 
-function render() {
+function entryAmount() {
+    const percent = get('entry-percent');
+    if (!percent.validity.valid || !Number.isFinite(percent.valueAsNumber)) return 0;
+    const hundredths = Math.round(percent.valueAsNumber * 100);
+    return Math.min(99999999900, Math.floor(Math.max(0, bankroll().available) * hundredths / 10000));
+}
+
+function renderEntryAmount() {
+    const amount = entryAmount();
+    get('entry-amount').textContent = format(amount);
+    get('use-entry').disabled = amount < 1;
+}
+
+function bankroll() {
     const profit = state.bets.reduce((sum, bet) => sum + payout(bet), 0);
     const exposure = state.bets.reduce((sum, bet) => sum + (bet.outcome === 'open' ? bet.stake : 0), 0);
-    const available = state.initial + profit - exposure;
+    return { profit, exposure, available: state.initial + profit - exposure };
+}
+
+function render() {
+    const { profit, exposure, available } = bankroll();
+    renderEntryAmount();
     get('available').textContent = format(available);
     get('available').classList.toggle('negative', available < 0);
     get('exposure').textContent = format(exposure);
@@ -110,6 +128,13 @@ get('bet-form').addEventListener('submit', event => {
     const odds = Math.round(form.elements.odds.valueAsNumber * 100);
     const bet = { description, stake, odds, outcome: 'open' };
     if (updateBets([bet, ...state.bets], 'Aposta registrada.')) form.reset();
+});
+
+get('entry-percent').addEventListener('input', renderEntryAmount);
+get('use-entry').addEventListener('click', () => {
+    const stake = get('bet-form').elements.stake;
+    stake.value = (entryAmount() / 100).toFixed(2);
+    stake.focus();
 });
 
 render();

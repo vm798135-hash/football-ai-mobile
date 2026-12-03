@@ -28,6 +28,9 @@ button{background:#a6e6b7;color:#0b2516;font-weight:700;cursor:pointer}
 button.secondary{background:transparent;color:#d9efe0}
 :focus-visible{outline:2px solid #a6e6b7;outline-offset:3px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.entry-calculator{border-bottom:1px solid #294b3d;padding-bottom:.85rem;margin-bottom:.85rem}
+.entry-calculator p{margin:.45rem 0;color:#edf9f2}
+button:disabled{opacity:.6;cursor:default}
 .scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;text-align:left}
 th,td{padding:.65rem .6rem;border-bottom:1px solid #294b3d;vertical-align:middle}
@@ -46,6 +49,13 @@ td:first-child{min-width:10rem;overflow-wrap:anywhere}
 <div class="metric">Em aberto<strong id="exposure">R$ 0,00</strong></div>
 <div class="metric">Lucro ou prejuízo<strong id="profit">R$ 0,00</strong></div>
 </div>
+<section class="panel entry-calculator">
+<label>Percentual do saldo por entrada
+<input id="entry-percent" type="number" min="0.01" max="100" step=".01" inputmode="decimal" value="1">
+</label>
+<p>Entrada calculada <strong id="entry-amount" aria-live="polite">R$ 0,00</strong></p>
+<button id="use-entry" class="secondary" type="button" disabled>Usar este valor</button>
+</section>
 <div class="forms">
 <form id="balance-form" class="panel">
 <h2>Saldo inicial</h2>
@@ -71,5 +81,5 @@ td:first-child{min-width:10rem;overflow-wrap:anywhere}
 </div>
 </section>
 </main>
-<script src="./banca.js" defer></script>
+<script src="./banca.js?v=entrada-1" defer></script>
 </html>
