@@ -45,6 +45,16 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}html{scroll-padding
 #vm-dock a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:56px;font:600 clamp(.57rem,2.8vw,.74rem) system-ui;text-decoration:none;color:#bad1ca;border-radius:12px}
 #vm-dock a[aria-current=page]{background:#174332;color:#8df8be}
 }
+@media(prefers-reduced-motion:no-preference){
+@keyframes bank-in{from{opacity:.45;translate:0 6px}to{opacity:1;translate:0 0}}
+main>.metrics,.entry-calculator,.forms{animation:bank-in .23s cubic-bezier(.22,.72,.25,1) backwards}
+.entry-calculator{animation-delay:40ms}.forms{animation-delay:75ms}
+nav a,button,input,select,.metric{transition:color .16s ease,background-color .16s ease,border-color .18s ease,translate .18s ease,scale .15s ease}
+button:enabled:active,#vm-dock a:active{scale:.975}
+#vm-dock a[aria-current=page] svg{translate:0 -2px;scale:1.07}
+input:focus,select:focus{border-color:#96edc2}
+@media(hover:hover) and (pointer:fine){.metric:hover{translate:0 -2px;border-color:#49856e}button:enabled:hover{background-color:#ccffdc;color:#09271c}}
+}
 </style>
 <nav aria-label="VMsharp">
 <a href="./"><b>VMsharp</b></a><a href="./#inicio">Início</a><a href="./#agenda">Agenda</a><a href="./#multipla">Múltipla das 8h</a><a href="./#laboratorio">Laboratório</a><a href="./banca.html" aria-current="page">Gestão de banca</a>
