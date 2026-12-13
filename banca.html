@@ -37,9 +37,24 @@ th,td{padding:.65rem .6rem;border-bottom:1px solid #294b3d;vertical-align:middle
 td select{min-width:8.5rem}
 td:first-child{min-width:10rem;overflow-wrap:anywhere}
 #status{min-height:1.5rem}
+#vm-dock{display:none}
+@media(max-width:800px){
+nav[aria-label=VMsharp]{justify-content:center}nav[aria-label=VMsharp] a:not(:first-child){display:none}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:84px}
+#vm-dock{display:grid;position:fixed;inset:auto 0 0;z-index:40;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:6px 3px calc(6px + env(safe-area-inset-bottom));background:#081b17fa;border-top:1px solid #315548;box-shadow:0 -8px 26px #05151155}
+#vm-dock a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:56px;font:600 clamp(.57rem,2.8vw,.74rem) system-ui;text-decoration:none;color:#bad1ca;border-radius:12px}
+#vm-dock a[aria-current=page]{background:#174332;color:#8df8be}
+}
 </style>
 <nav aria-label="VMsharp">
-<a href="./"><b>VMsharp</b></a><a href="./#agenda">Agenda</a><a href="./#multipla">Múltipla das 8h</a><a href="./banca.html" aria-current="page">Gestão de banca</a>
+<a href="./"><b>VMsharp</b></a><a href="./#inicio">Início</a><a href="./#agenda">Agenda</a><a href="./#multipla">Múltipla das 8h</a><a href="./#laboratorio">Laboratório</a><a href="./banca.html" aria-current="page">Gestão de banca</a>
+</nav>
+<nav id="vm-dock" aria-label="Navegação móvel">
+<a href="./#inicio"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</a>
+<a href="./#agenda"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M8 3v5m8-5v5M4 11h16M8 15h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogos</a>
+<a href="./#multipla"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M3 4h7v16H3z M14 4h7v16h-7z M6 8h1m10 0h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Múltiplas</a>
+<a href="./#laboratorio"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Laboratório</a>
+<a href="./banca.html" aria-current="page"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M20 7H4V5L17 2V7M4 7V21H21V7M21 12H15V16H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Banca</a>
 </nav>
 <main>
 <h1>Gestão de banca</h1>
