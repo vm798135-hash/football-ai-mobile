@@ -55,10 +55,22 @@ button:enabled:active,#vm-dock a:active{scale:.975}
 input:focus,select:focus{border-color:#96edc2}
 @media(hover:hover) and (pointer:fine){.metric:hover{translate:0 -2px;border-color:#49856e}button:enabled:hover{background-color:#ccffdc;color:#09271c}}
 }
+
+#theme{width:40px;height:40px;padding:0;border-radius:50%;margin-left:auto;background:#173f33;color:#ffe599;font-size:22px}
+.light,.light body{background:#edf4f1;color:#12392c;color-scheme:light}
+.light :is(.metric,.panel,input,select){background:white;border-color:#c0d7cc;color:#153b30}
+.light main :is(p,.muted,.secondary){color:#325747}.light main .negative{color:#992423}.light #theme{background:#edf4f1;color:#114635}
 </style>
+<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('vmsharp.light')==='1')}catch{}</script>
 <nav aria-label="VMsharp">
 <a href="./"><b>VMsharp</b></a><a href="./#inicio">Início</a><a href="./#agenda">Agenda</a><a href="./#multipla">Múltipla das 8h</a><a href="./#laboratorio">Laboratório</a><a href="./banca.html" aria-current="page">Gestão de banca</a>
-</nav>
+<button type="button" id="theme" aria-label="Alternar tema">☀</button></nav>
+<script>
+const themeBtn=document.getElementById('theme');
+function showTheme(){const light=document.documentElement.classList.contains('light');themeBtn.textContent=light?'☾':'☀';themeBtn.setAttribute('aria-label',light?'Usar tema escuro':'Usar tema claro')}
+showTheme();themeBtn.onclick=()=>{const light=document.documentElement.classList.toggle('light');showTheme();try{localStorage.setItem('vmsharp.light',light?'1':'0')}catch{}};
+window.addEventListener('storage',e=>{if(e.key==='vmsharp.light'){document.documentElement.classList.toggle('light',e.newValue==='1');showTheme()}});
+</script>
 <nav id="vm-dock" aria-label="Navegação móvel">
 <a href="./#inicio"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</a>
 <a href="./#agenda"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M8 3v5m8-5v5M4 11h16M8 15h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogos</a>
